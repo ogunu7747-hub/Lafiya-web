@@ -13,13 +13,20 @@
     },
     "./openapi.json": "./openapi.json"
   },
-  "files": ["dist", "openapi.json", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist",
+    "openapi.json",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "check:drift": "node scripts/generate.mjs --check",
-    "build": "npm run check:drift && tsc -p tsconfig.build.json",
+    "build": "node init && npm run check:drift && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
